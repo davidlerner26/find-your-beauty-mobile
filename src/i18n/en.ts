@@ -656,4 +656,15 @@ export const en: Record<string, string> = {
   'Assine o Pro no site para ter mais visibilidade para o seu perfil.':
     'Subscribe to Pro on the website to give your profile more visibility.',
   '{{name}}, com novidades': '{{name}}, with news',
+  'estado e cidade onde atende': 'state and city where you work',
+  'Em quais estados e cidades você atende? Escolha pelo menos uma.':
+    'In which states and cities do you work? Choose at least one.',
+  'Escolha pelo menos um estado e uma cidade.': 'Choose at least one state and one city.',
+  Estado: 'State',
+  'Escolha o estado': 'Choose the state',
+  Cidade: 'City',
+  'Digite o nome da cidade': 'Type the name of the city',
+  'Escolha o estado primeiro': 'Choose the state first',
+  'Escolha a cidade na lista para adicioná-la. Você pode adicionar quantas quiser.':
+    'Choose the city from the list to add it. You can add as many as you like.',
 };

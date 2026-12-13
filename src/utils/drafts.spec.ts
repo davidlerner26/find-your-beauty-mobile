@@ -158,3 +158,16 @@ describe('inviteErrorMessage', () => {
     expect(inviteErrorMessage(null)).toBe('Algo deu errado. Tente novamente.');
   });
 });
+
+describe('draft areas', () => {
+  it('saves the areas and reads them back', () => {
+    const areas = [{ state: 'SP', city: 'São Paulo' }];
+    expect(draftFields({ ...emptyDraftForm(), areas }).areas).toEqual(areas);
+    expect(draftToForm({ name: 'Ana', areas }).areas).toEqual(areas);
+    expect(draftToForm({ name: 'Ana' }).areas).toEqual([]);
+  });
+
+  it('lists the missing area', () => {
+    expect(draftMissing(draftToForm({ name: 'Ana' }))).toContain('estado e cidade onde atende');
+  });
+});

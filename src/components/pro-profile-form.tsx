@@ -56,7 +56,10 @@ import {
 } from '../utils/profile-form';
 import { isServiceComplete, ServiceDraft, toService, toServiceDraft } from '../utils/service-draft';
 import { WEEKDAYS } from '../utils/weekdays';
+import { areasOf, ServiceArea } from '../models/service-areas';
+import { withAddressArea } from '../utils/address-area';
 import { AddressField } from './address-field';
+import { ServiceAreasField } from './service-areas-field';
 import { AvailabilityEditor } from './availability-editor';
 import { Button } from './button';
 import { FormField, FormSection } from './form-kit';
@@ -80,6 +83,7 @@ type Draft = {
   position: Position;
   // The address only counts once it was found on the map
   addressConfirmed: boolean;
+  areas: ServiceArea[];
   about: string;
   services: ServiceDraft[];
   availability: Availability;
@@ -105,6 +109,8 @@ const draftOf = (profile: Professional): Draft => {
     serviceMode: profile.serviceMode ?? (profile.address ? 'studio' : null),
     position: { ...profile.position },
     addressConfirmed: hasPosition(profile.position),
+    // Profiles from before the areas existed work in Rio de Janeiro
+    areas: [...areasOf(profile)],
     about: paragraphsToAbout(profile.about),
     services: profile.services.map(toServiceDraft),
     availability: toAvailabilityDraft(profile.availability ?? DEFAULT_AVAILABILITY),
@@ -176,6 +182,7 @@ function Form({ profile, signup }: { profile: Professional; signup: boolean }) {
     needsAddress,
     address: draft.address,
     addressConfirmed: draft.addressConfirmed,
+    areas: draft.areas,
     services: draft.services,
   });
   const invalidDays = invalidDayKeys(
@@ -209,6 +216,7 @@ function Form({ profile, signup }: { profile: Professional; signup: boolean }) {
     image: draft.image.trim(),
     imagePosition: draft.imagePosition,
     serviceMode: draft.serviceMode,
+    areas: draft.areas,
     lang: APP_LANGUAGE,
     // Home-only professionals have no address on the map
     address: needsAddress ? draft.address.trim() : '',
@@ -265,10 +273,12 @@ function Form({ profile, signup }: { profile: Professional; signup: boolean }) {
         return;
       }
       const [parts] = await Location.reverseGeocodeAsync(found).catch(() => []);
+      const address = formatAddress(typed, parts);
       set({
-        address: formatAddress(typed, parts),
+        address,
         position: { lat: found.latitude, lng: found.longitude },
         addressConfirmed: true,
+        areas: withAddressArea(draft.areas, address),
       });
     } catch (error) {
       log.warn('Failed to find the address', error);
@@ -653,7 +663,12 @@ function Form({ profile, signup }: { profile: Professional; signup: boolean }) {
               }}
               // A suggestion of Google was chosen: the address is written as Google writes it, and has a place
               onPlace={(place) => {
-                set({ address: place.address, position: place.position, addressConfirmed: true });
+                set({
+                  address: place.address,
+                  position: place.position,
+                  addressConfirmed: true,
+                  areas: withAddressArea(draft.areas, place.address),
+                });
                 setAddressError('');
               }}
               confirmed={draft.addressConfirmed}
@@ -671,6 +686,7 @@ function Form({ profile, signup }: { profile: Professional; signup: boolean }) {
             ) : null}
           </>
         ) : null}
+        <ServiceAreasField areas={draft.areas} onChange={(areas) => set({ areas })} tried={tried} />
       </FormSection>
 
       <ServicesEditor

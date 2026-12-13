@@ -8,6 +8,7 @@ import {
   ServiceMode,
   tagsOf,
 } from '../models/professional';
+import { ServiceArea } from '../models/service-areas';
 import { formatCpf, isValidCpf } from './cpf';
 import {
   aboutToParagraphs,
@@ -40,6 +41,7 @@ export type DraftForm = {
   position: DraftPosition;
   // The address only counts once a suggestion was chosen (that is what gives it a place on the map)
   addressConfirmed: boolean;
+  areas: ServiceArea[];
   services: ServiceDraft[];
   availability: Availability;
 };
@@ -59,6 +61,7 @@ export const emptyDraftForm = (): DraftForm => ({
   address: '',
   position: NO_POSITION,
   addressConfirmed: false,
+  areas: [],
   services: [],
   availability: toAvailabilityDraft(DEFAULT_AVAILABILITY),
 });
@@ -77,6 +80,7 @@ export const draftMissing = (form: DraftForm) =>
     needsAddress: draftNeedsAddress(form),
     address: form.address,
     addressConfirmed: form.addressConfirmed,
+    areas: form.areas,
     services: form.services,
   });
 
@@ -149,6 +153,7 @@ export const draftFields = (form: DraftForm) => {
     // Home-only professionals have no address on the map
     address: needsAddress ? form.address.trim() : '',
     position: needsAddress ? form.position : NO_POSITION,
+    areas: form.areas,
     services,
     tags: tagsOf(services),
     availability: {
@@ -185,6 +190,7 @@ export const draftToForm = (data: Record<string, unknown>): DraftForm => {
     address: text('address'),
     position,
     addressConfirmed: hasPosition(position),
+    areas: Array.isArray(data['areas']) ? (data['areas'] as ServiceArea[]) : [],
     services: list<Service>('services').map(toServiceDraft),
     availability: data['availability']
       ? toAvailabilityDraft(data['availability'] as Availability)

@@ -14,6 +14,8 @@ import {
   View,
 } from 'react-native';
 import { AddressField } from '../../../components/address-field';
+import { ServiceAreasField } from '../../../components/service-areas-field';
+import { withAddressArea } from '../../../utils/address-area';
 import { PhotoPositioner } from '../../../components/photo-positioner';
 import { ServicesEditor } from '../../../components/services-editor';
 import { AdminTop } from '../../../components/admin-kit';
@@ -176,11 +178,13 @@ export default function AdminDraft() {
         return;
       }
       const [parts] = await Location.reverseGeocodeAsync(found).catch(() => []);
+      const address = formatAddress(typed, parts);
       setForm((current) => ({
         ...current,
-        address: formatAddress(typed, parts),
+        address,
         position: { lat: found.latitude, lng: found.longitude },
         addressConfirmed: true,
+        areas: withAddressArea(current.areas, address),
       }));
     } catch (failure) {
       log.warn('Failed to find the address', failure);
@@ -483,6 +487,7 @@ export default function AdminDraft() {
                       address: place.address,
                       position: place.position,
                       addressConfirmed: true,
+                      areas: withAddressArea(current.areas, place.address),
                     }));
                     setAddressError('');
                   }}
@@ -500,6 +505,11 @@ export default function AdminDraft() {
                 ) : null}
               </>
             ) : null}
+            <ServiceAreasField
+              areas={form.areas}
+              onChange={(areas) => change('areas', areas)}
+              tried={submitted}
+            />
           </FormSection>
 
           <ServicesEditor

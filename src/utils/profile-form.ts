@@ -1,5 +1,6 @@
 import { t } from '../i18n';
 import { Availability, DateRange, DEFAULT_AVAILABILITY, ServiceMode } from '../models/professional';
+import { ServiceArea } from '../models/service-areas';
 import { isValidCpf } from './cpf';
 import { INTL_LOCALE } from './locale';
 import { toMinutes } from './slots';
@@ -64,6 +65,8 @@ export type ProfileDraft = {
   needsAddress: boolean;
   address: string;
   addressConfirmed: boolean;
+  // Where the professional works: at least one state and city
+  areas: ServiceArea[];
   services: ServiceDraft[];
 };
 
@@ -78,6 +81,7 @@ export const missingFields = (draft: ProfileDraft) => {
     if (draft.address.trim().length < 5) missing.push(t('endereço'));
     else if (!draft.addressConfirmed) missing.push(t('escolher o endereço na lista de sugestões'));
   }
+  if (!draft.areas.length) missing.push(t('estado e cidade onde atende'));
   if (!draft.services.some(isServiceComplete)) {
     missing.push(t('pelo menos 1 serviço completo'));
   }
