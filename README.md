@@ -1,7 +1,7 @@
 # Find Your Beauty (mobile)
 
 The mobile app of [Find Your Beauty](../find-your-beauty): a multilingual (Portuguese, English, Spanish)
-marketplace that connects clients with makeup artists and hair stylists in Rio de Janeiro. It works like the site and
+marketplace that connects clients with makeup artists and hair stylists across Brazil. It works like the site and
 uses the same Firebase project, security rules and Cloud Functions.
 
 Expo (React Native) · TypeScript · Expo Router · Firebase JS SDK · React Context + `useReducer`.

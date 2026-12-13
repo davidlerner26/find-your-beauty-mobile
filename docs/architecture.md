@@ -56,6 +56,11 @@ professional area (`ThemeProvider pro`), as on the site. The sides of a screen a
 **Styles.** `theme/colors.ts` has the tokens of `src/styles.scss` of the site. The professional area wraps its
 screens in `<ThemeProvider pro>`, which swaps `primary`, `text`, `muted`... like `body.pro-theme`.
 
+**Where a professional works.** The same as the site (see its architecture doc): `Professional.areas` is a list of `{ state, city }`,
+required to publish, with the files `models/service-areas.ts` and `models/cities.ts` copied from the site (when one changes, the
+other changes too). The list of cities is loaded on demand (`ServiceAreasField`); confirming an address adds its city and state
+(`utils/address-area.ts`); a profile without `areas` counts as Rio de Janeiro. The search has a city filter.
+
 **Search.** `SearchStore` of the site is `stores/search-reducer.ts` (pure reducer, with a spec) plus `stores/search.tsx`
 (the provider keeps the recent searches in AsyncStorage and `useSearch` derives the results with `utils/search-filter.ts`).
 The provider only wraps the search screen. The filter sheet edits a draft that only reaches the store on "Mostrar resultados".
