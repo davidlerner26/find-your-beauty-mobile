@@ -12,6 +12,7 @@ import {
 import { useProfessionals } from '../contexts/professionals';
 import { useUserLocation } from '../contexts/location';
 import { environment } from '../config/environment';
+import { areasWith } from '../models/service-areas';
 import { neighborhoodsWith, search, suggestions } from '../utils/search-filter';
 import { log } from '../utils/log';
 import {
@@ -80,6 +81,8 @@ export function useSearch() {
       popular: allTags.slice(0, 6),
       // Only the neighborhoods where there is a professional
       neighborhoods: neighborhoodsWith(published.map((professional) => professional.address)),
+      // Only the cities where there is a professional
+      areas: areasWith(published),
       activeFilterCount: activeFilterCount(state),
       searching: isSearching(state),
       results: search(

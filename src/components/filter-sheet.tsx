@@ -5,6 +5,7 @@ import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from './text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { t } from '../i18n';
+import { areaKey, areaLabel, ServiceArea } from '../models/service-areas';
 import { fixed, radius } from '../theme/colors';
 import { useTheme } from '../theme/theme';
 import { catalogLabel } from '../utils/catalog';
@@ -23,6 +24,8 @@ type Props = {
   applied: Filters;
   allTags: string[];
   neighborhoods: string[];
+  // The cities where the professionals of the catalog work
+  areas: ServiceArea[];
   hasPosition: boolean;
   onApply: (filters: Filters) => void;
   onClose: () => void;
@@ -49,7 +52,15 @@ export function FilterSheet(props: Props) {
   );
 }
 
-function FilterBody({ applied, allTags, neighborhoods, hasPosition, onApply, onClose }: Props) {
+function FilterBody({
+  applied,
+  allTags,
+  neighborhoods,
+  areas,
+  hasPosition,
+  onApply,
+  onClose,
+}: Props) {
   const theme = useTheme();
   const [draft, setDraft] = useState<Filters>({ ...applied, tags: [...applied.tags] });
   const [month, setMonth] = useState(() => startOfMonth(new Date()));
@@ -110,6 +121,17 @@ function FilterBody({ applied, allTags, neighborhoods, hasPosition, onApply, onC
               {t('Permita a localização para ordenar por distância.')}
             </Text>
           ) : null}
+
+          <Title>{t('Cidade')}</Title>
+          <SelectField
+            label={t('Cidade')}
+            value={draft.area}
+            options={[
+              { value: null, label: t('Todas as cidades') },
+              ...areas.map((area) => ({ value: areaKey(area), label: areaLabel(area) })),
+            ]}
+            onChange={(value) => set('area', value)}
+          />
 
           <Title>{t('Bairro')}</Title>
           <SelectField

@@ -186,6 +186,7 @@ function Search() {
         applied={search.applied}
         allTags={search.allTags}
         neighborhoods={search.neighborhoods}
+        areas={search.areas}
         hasPosition={!!search.userPosition}
         onApply={(filters) => {
           dispatch({ type: 'applyFilters', filters });

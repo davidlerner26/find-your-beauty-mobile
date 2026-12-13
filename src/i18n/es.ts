@@ -677,4 +677,5 @@ export const es: Record<string, string> = {
   'Escolha o estado primeiro': 'Elige primero el estado',
   'Escolha a cidade na lista para adicioná-la. Você pode adicionar quantas quiser.':
     'Elige la ciudad de la lista para agregarla. Puedes agregar cuantas quieras.',
+  'Todas as cidades': 'Todas las ciudades',
 };
