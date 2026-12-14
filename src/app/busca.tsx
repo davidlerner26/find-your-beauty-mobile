@@ -7,7 +7,9 @@ import { Chip } from '../components/chip';
 import { FilterSheet } from '../components/filter-sheet';
 import { TopBar } from '../components/top-bar';
 import { SearchResultCard } from '../components/search-result-card';
+import { useClientCity } from '../contexts/client-city';
 import { useUserLocation } from '../contexts/location';
+import { areaLabel, areaOfKey } from '../models/service-areas';
 import { t } from '../i18n';
 import { SearchProvider, useSearch, useSearchDispatch } from '../stores/search';
 import { fixed } from '../theme/colors';
@@ -26,6 +28,7 @@ function SearchContent() {
 
 function Search() {
   const search = useSearch();
+  const city = useClientCity();
   const dispatch = useSearchDispatch();
   const location = useUserLocation();
   const theme = useTheme();
@@ -46,6 +49,24 @@ function Search() {
 
   const header = (
     <View style={styles.header}>
+      {search.areaKey ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('Profissionais em {{city}}', {
+            city: areaLabel(areaOfKey(search.areaKey)),
+          })}
+          onPress={() => setSheet(true)}
+          style={styles.city}
+        >
+          <MaterialIcons name="place" size={18} color={theme.primary} />
+          <Text style={styles.cityText}>
+            {t('Profissionais em {{city}}', { city: areaLabel(areaOfKey(search.areaKey)) })}
+          </Text>
+          <Text style={[styles.cityText, styles.link, { color: theme.primary }]}>
+            {t('trocar')}
+          </Text>
+        </Pressable>
+      ) : null}
       {!search.searching ? (
         <>
           {search.recents.length ? (
@@ -182,14 +203,19 @@ function Search() {
       />
 
       <FilterSheet
+        // A new sheet when the city changes (it can arrive after the position was found)
+        key={search.areaKey ?? ''}
         visible={sheet}
         applied={search.applied}
         allTags={search.allTags}
         neighborhoods={search.neighborhoods}
         areas={search.areas}
+        area={search.areaKey}
         hasPosition={!!search.userPosition}
         onApply={(filters) => {
-          dispatch({ type: 'applyFilters', filters });
+          // The city is not a filter: it is the city of the client, and it is remembered
+          if (filters.area) city.choose(filters.area);
+          dispatch({ type: 'applyFilters', filters: { ...filters, area: null } });
           setSheet(false);
         }}
         onClose={() => setSheet(false)}
@@ -248,6 +274,8 @@ const styles = StyleSheet.create({
   heading: { fontSize: 18, fontWeight: '700', color: fixed.ink },
   muted: { color: fixed.gray },
   link: { fontSize: 16 },
+  city: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 12 },
+  cityText: { fontSize: 14 },
   empty: { textAlign: 'center', marginTop: 24 },
   locate: {
     position: 'absolute',

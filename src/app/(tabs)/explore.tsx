@@ -16,8 +16,8 @@ import { ExploreCard } from '../../components/explore-card';
 import { MapPin } from '../../components/map-pin';
 import { environment } from '../../config/environment';
 import { NearbySheet } from '../../components/nearby-sheet';
+import { useClientCity } from '../../contexts/client-city';
 import { useUserLocation } from '../../contexts/location';
-import { useProfessionals } from '../../contexts/professionals';
 import { useToast } from '../../contexts/toast';
 import { t } from '../../i18n';
 import { hasLocation, SERVICE_NAMES, ServiceCategory } from '../../models/professional';
@@ -46,7 +46,7 @@ export default function Explore() {
     focus?: string;
     at?: string;
   }>();
-  const { published } = useProfessionals();
+  const { published } = useClientCity();
   const location = useUserLocation();
   const map = useRef<MapView>(null);
   const carousel = useRef<FlatList>(null);

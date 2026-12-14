@@ -10,6 +10,7 @@ import { FavoritesProvider } from '../contexts/favorites';
 import { LocationProvider } from '../contexts/location';
 import { MessagesProvider } from '../contexts/messages';
 import { NotificationsProvider } from '../contexts/notifications';
+import { ClientCityProvider } from '../contexts/client-city';
 import { ProfessionalsProvider } from '../contexts/professionals';
 import { ToastProvider } from '../contexts/toast';
 import { TestBanner } from '../components/test-banner';
@@ -33,17 +34,19 @@ export default function RootLayout() {
         <FavoritesProvider>
           <LocationProvider>
             <ProfessionalsProvider>
-              <ThemeProvider>
-                <BookingsProvider>
-                  <MessagesProvider>
-                    <NotificationsProvider>
-                      <StatusBar style="dark" />
-                      <Stack screenOptions={{ headerShown: false }} />
-                      <TestBanner />
-                    </NotificationsProvider>
-                  </MessagesProvider>
-                </BookingsProvider>
-              </ThemeProvider>
+              <ClientCityProvider>
+                <ThemeProvider>
+                  <BookingsProvider>
+                    <MessagesProvider>
+                      <NotificationsProvider>
+                        <StatusBar style="dark" />
+                        <Stack screenOptions={{ headerShown: false }} />
+                        <TestBanner />
+                      </NotificationsProvider>
+                    </MessagesProvider>
+                  </BookingsProvider>
+                </ThemeProvider>
+              </ClientCityProvider>
             </ProfessionalsProvider>
           </LocationProvider>
         </FavoritesProvider>

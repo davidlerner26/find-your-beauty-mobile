@@ -667,5 +667,6 @@ export const en: Record<string, string> = {
   'Escolha o estado primeiro': 'Choose the state first',
   'Escolha a cidade na lista para adicioná-la. Você pode adicionar quantas quiser.':
     'Choose the city from the list to add it. You can add as many as you like.',
-  'Todas as cidades': 'All cities',
+  'Profissionais em {{city}}': 'Professionals in {{city}}',
+  trocar: 'change',
 };

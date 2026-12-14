@@ -26,6 +26,8 @@ type Props = {
   neighborhoods: string[];
   // The cities where the professionals of the catalog work
   areas: ServiceArea[];
+  // The city that is shown now (there is always one: the client sees one city at a time)
+  area: string | null;
   hasPosition: boolean;
   onApply: (filters: Filters) => void;
   onClose: () => void;
@@ -57,12 +59,13 @@ function FilterBody({
   allTags,
   neighborhoods,
   areas,
+  area,
   hasPosition,
   onApply,
   onClose,
 }: Props) {
   const theme = useTheme();
-  const [draft, setDraft] = useState<Filters>({ ...applied, tags: [...applied.tags] });
+  const [draft, setDraft] = useState<Filters>({ ...applied, area, tags: [...applied.tags] });
   const [month, setMonth] = useState(() => startOfMonth(new Date()));
 
   const set = <K extends keyof Filters>(key: K, value: Filters[K]) =>
@@ -126,14 +129,11 @@ function FilterBody({
           <SelectField
             label={t('Cidade')}
             value={draft.area}
-            options={[
-              { value: null, label: t('Todas as cidades') },
-              ...areas.map((area) => ({ value: areaKey(area), label: areaLabel(area) })),
-            ]}
+            options={[...areas.map((area) => ({ value: areaKey(area), label: areaLabel(area) }))]}
             onChange={(value) => set('area', value)}
           />
 
-          {!draft.area || draft.area === areaKey(DEFAULT_AREA) ? (
+          {draft.area === areaKey(DEFAULT_AREA) ? (
             <>
               <Title>{t('Bairro')}</Title>
               <SelectField
@@ -293,9 +293,7 @@ function FilterBody({
             onPress={() =>
               // A neighborhood of Rio means nothing in another city
               onApply(
-                draft.area && draft.area !== areaKey(DEFAULT_AREA)
-                  ? { ...draft, neighborhood: null }
-                  : draft,
+                draft.area !== areaKey(DEFAULT_AREA) ? { ...draft, neighborhood: null } : draft,
               )
             }
           />

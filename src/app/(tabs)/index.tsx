@@ -10,6 +10,7 @@ import { Screen } from '../../components/screen';
 import { Spinner } from '../../components/spinner';
 import { useAuth } from '../../contexts/auth';
 import { useFavorites } from '../../contexts/favorites';
+import { useClientCity } from '../../contexts/client-city';
 import { useUserLocation } from '../../contexts/location';
 import { useProfessionals } from '../../contexts/professionals';
 import { environment } from '../../config/environment';
@@ -45,7 +46,8 @@ export default function Home() {
   const auth = useAuth();
   const favorites = useFavorites();
   const { position } = useUserLocation();
-  const { published, status } = useProfessionals();
+  const { status } = useProfessionals();
+  const { published } = useClientCity();
   // Chips of "Categorias": both start selected and they can be selected together
   const [active, setActive] = useState<ServiceCategory[]>([...INTERESTS]);
 

@@ -10,6 +10,7 @@ import {
   useRef,
 } from 'react';
 import { useProfessionals } from '../contexts/professionals';
+import { useClientCity } from '../contexts/client-city';
 import { useUserLocation } from '../contexts/location';
 import { environment } from '../config/environment';
 import { areasWith } from '../models/service-areas';
@@ -68,7 +69,10 @@ export const useSearchDispatch = () => {
 export function useSearch() {
   const state = useContext(StateContext);
   if (!state) throw new Error('useSearch must be used inside SearchProvider');
-  const { published } = useProfessionals();
+  const { published: everyone } = useProfessionals();
+  const city = useClientCity();
+  // Only the professionals of the city of the client
+  const published = city.published;
   const { position } = useUserLocation();
 
   return useMemo(() => {
@@ -82,7 +86,8 @@ export function useSearch() {
       // Only the neighborhoods where there is a professional
       neighborhoods: neighborhoodsWith(published.map((professional) => professional.address)),
       // Only the cities where there is a professional
-      areas: areasWith(published),
+      areas: areasWith(everyone),
+      areaKey: city.key,
       activeFilterCount: activeFilterCount(state),
       searching: isSearching(state),
       results: search(
@@ -94,5 +99,5 @@ export function useSearch() {
       ),
       suggestions: suggestions(published, position),
     };
-  }, [state, published, position]);
+  }, [state, published, everyone, city.key, position]);
 }
