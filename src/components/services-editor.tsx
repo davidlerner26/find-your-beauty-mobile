@@ -40,7 +40,7 @@ type Props = {
   // Photos that the profile no longer uses (deleted from the storage when it is saved)
   onDiscard: (urls: string[]) => void;
   uploading: boolean;
-  // Only the basics of a service (category, name, price, duration): no description, prices by day and time or photos
+  // Only the basics of a service (category, name, price, duration): no prices by day and time or photos
   simple?: boolean;
 };
 
@@ -238,19 +238,19 @@ export function ServicesEditor({
               </View>
             </View>
 
+            <Field label={t('Descrição')}>
+              <TextInput
+                accessibilityLabel={t('Descrição')}
+                value={service.description}
+                onChangeText={(description) => update(service.id, { description })}
+                multiline
+                maxLength={1000}
+                style={[styles.input, styles.multiline]}
+              />
+            </Field>
+
             {simple ? null : (
               <>
-                <Field label={t('Descrição')}>
-                  <TextInput
-                    accessibilityLabel={t('Descrição')}
-                    value={service.description}
-                    onChangeText={(description) => update(service.id, { description })}
-                    multiline
-                    maxLength={1000}
-                    style={[styles.input, styles.multiline]}
-                  />
-                </Field>
-
                 {/* Another price for some days of the week and times */}
                 <View style={styles.rules}>
                   <Text style={styles.label}>{t('Preço por dia e horário')}</Text>
