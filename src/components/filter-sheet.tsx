@@ -5,7 +5,7 @@ import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from './text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { t } from '../i18n';
-import { areaKey, areaLabel, ServiceArea } from '../models/service-areas';
+import { areaKey, areaLabel, DEFAULT_AREA, ServiceArea } from '../models/service-areas';
 import { fixed, radius } from '../theme/colors';
 import { useTheme } from '../theme/theme';
 import { catalogLabel } from '../utils/catalog';
@@ -133,16 +133,20 @@ function FilterBody({
             onChange={(value) => set('area', value)}
           />
 
-          <Title>{t('Bairro')}</Title>
-          <SelectField
-            label={t('Bairro')}
-            value={draft.neighborhood}
-            options={[
-              { value: null, label: t('Todos os bairros do Rio de Janeiro') },
-              ...neighborhoods.map((name) => ({ value: name, label: name })),
-            ]}
-            onChange={(value) => set('neighborhood', value)}
-          />
+          {!draft.area || draft.area === areaKey(DEFAULT_AREA) ? (
+            <>
+              <Title>{t('Bairro')}</Title>
+              <SelectField
+                label={t('Bairro')}
+                value={draft.neighborhood}
+                options={[
+                  { value: null, label: t('Todos os bairros do Rio de Janeiro') },
+                  ...neighborhoods.map((name) => ({ value: name, label: name })),
+                ]}
+                onChange={(value) => set('neighborhood', value)}
+              />
+            </>
+          ) : null}
 
           <Title>{t('Disponível em')}</Title>
           <View style={styles.month}>
@@ -284,7 +288,17 @@ function FilterBody({
         </ScrollView>
 
         <View style={styles.footer}>
-          <Button label={t('Mostrar resultados')} onPress={() => onApply(draft)} />
+          <Button
+            label={t('Mostrar resultados')}
+            onPress={() =>
+              // A neighborhood of Rio means nothing in another city
+              onApply(
+                draft.area && draft.area !== areaKey(DEFAULT_AREA)
+                  ? { ...draft, neighborhood: null }
+                  : draft,
+              )
+            }
+          />
         </View>
       </SafeAreaView>
     </>

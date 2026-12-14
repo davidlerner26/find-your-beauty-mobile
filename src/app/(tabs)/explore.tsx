@@ -20,7 +20,7 @@ import { useUserLocation } from '../../contexts/location';
 import { useProfessionals } from '../../contexts/professionals';
 import { useToast } from '../../contexts/toast';
 import { t } from '../../i18n';
-import { SERVICE_NAMES, ServiceCategory } from '../../models/professional';
+import { hasLocation, SERVICE_NAMES, ServiceCategory } from '../../models/professional';
 import { fixed } from '../../theme/colors';
 import { catalogLabel } from '../../utils/catalog';
 import { mapProfessionals, mapServiceTags, nearestFirst } from '../../utils/map-filter';
@@ -125,6 +125,15 @@ export default function Explore() {
     }
     centered.current = true;
   }, [location.position, goTo]);
+
+  // Without the position of the user the map is not left in Rio: it goes to the first professional that has a place (once)
+  useEffect(() => {
+    if (!mapReady || centered.current || location.position) return;
+    const first = cards.find((card) => hasLocation(card));
+    if (!first) return;
+    centered.current = true;
+    goTo(first.position.lat, first.position.lng, 0.08);
+  }, [mapReady, cards, location.position, goTo]);
 
   // The map and the carousel go to the professional that came from its page (once for each request)
   const focused = useRef('');
