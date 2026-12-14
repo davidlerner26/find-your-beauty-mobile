@@ -171,6 +171,9 @@ export const SERVICE_PLACES: { key: 'studio' | 'home'; label: string }[] = [
   { key: 'home', label: t('A domicílio') },
 ];
 
+// One of the addresses where a professional works
+export type WorkPlace = { address: string; position: { lat: number; lng: number } };
+
 export type Professional = {
   id: string;
   name: string;
@@ -178,6 +181,8 @@ export type Professional = {
   image: string;
   imagePosition?: ImagePosition;
   address: string;
+  // The other addresses, besides `address`/`position` (see utils/work-places)
+  moreAddresses?: WorkPlace[];
   // The states and cities where the professional works. Profiles from before this existed work in Rio de Janeiro (see `areasOf`).
   areas?: ServiceArea[];
   // Profiles from before this existed work at their address

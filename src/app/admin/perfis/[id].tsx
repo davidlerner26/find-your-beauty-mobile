@@ -1,3 +1,4 @@
+import { MoreAddressesField } from '../../../components/more-addresses-field';
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import * as Location from 'expo-location';
@@ -503,6 +504,17 @@ export default function AdminDraft() {
                     disabled={form.address.trim().length < 5}
                   />
                 ) : null}
+                <MoreAddressesField
+                  places={form.moreAddresses}
+                  onChange={(moreAddresses) => change('moreAddresses', moreAddresses)}
+                  onChosen={(moreAddresses, address) =>
+                    setForm((current) => ({
+                      ...current,
+                      moreAddresses,
+                      areas: withAddressArea(current.areas, address),
+                    }))
+                  }
+                />
               </>
             ) : null}
             <ServiceAreasField

@@ -1,3 +1,4 @@
+import { placesOf } from '../../../utils/work-places';
 import { Image } from 'expo-image';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
@@ -188,7 +189,12 @@ export default function AdminProfessional() {
                 }
               />
               {p.serviceMode !== 'home' ? (
-                <Row label={t('Endereço')} value={p.address ? localizeAddress(p.address) : ''} />
+                <Row
+                  label={t('Endereço')}
+                  value={placesOf(p)
+                    .map((item) => localizeAddress(item.address))
+                    .join('\n')}
+                />
               ) : null}
             </AdminCard>
 

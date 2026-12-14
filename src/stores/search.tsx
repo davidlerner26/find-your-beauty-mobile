@@ -1,3 +1,4 @@
+import { placesOf } from '../utils/work-places';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   createContext,
@@ -84,7 +85,7 @@ export function useSearch() {
       allTags,
       popular: allTags.slice(0, 6),
       // Only the neighborhoods where there is a professional
-      neighborhoods: neighborhoodsWith(published.map((professional) => professional.address)),
+      neighborhoods: neighborhoodsWith(published.flatMap(placesOf).map((place) => place.address)),
       // Only the cities where there is a professional
       areas: areasWith(everyone),
       areaKey: city.key,

@@ -1,3 +1,4 @@
+import { placesOf } from '../../../utils/work-places';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -204,7 +205,11 @@ function Booking({ id, serviceIds }: { id: string; serviceIds: string[] }) {
               ))}
             </View>
             {place === 'studio' ? (
-              <Text style={styles.muted}>{localizeAddress(artist.address)}</Text>
+              <Text style={styles.muted}>
+                {placesOf(artist)
+                  .map((item) => localizeAddress(item.address))
+                  .join('\n')}
+              </Text>
             ) : null}
           </View>
         ) : (
@@ -217,7 +222,9 @@ function Booking({ id, serviceIds }: { id: string; serviceIds: string[] }) {
             <Text style={[styles.muted, { flex: 1 }]}>
               {effectivePlace === 'home'
                 ? t('Atendimento a domicílio')
-                : localizeAddress(artist.address)}
+                : placesOf(artist)
+                    .map((item) => localizeAddress(item.address))
+                    .join('\n')}
             </Text>
           </View>
         )}

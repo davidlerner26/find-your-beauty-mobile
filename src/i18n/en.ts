@@ -672,4 +672,6 @@ export const en: Record<string, string> = {
   'CPF ou CNPJ': 'CPF or CNPJ',
   'Digite um CPF ou CNPJ válido.': 'Enter a valid CPF or CNPJ.',
   'Entre na sua conta para ver o seu perfil.': 'Sign in to see your profile.',
+  'Adicionar outro endereço': 'Add another address',
+  'Remover endereço': 'Remove address',
 };

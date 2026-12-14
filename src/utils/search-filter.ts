@@ -1,3 +1,4 @@
+import { nearestPlace, placesOf } from './work-places';
 import { RJ_NEIGHBORHOODS } from '../models/neighborhoods';
 import {
   DEFAULT_AVAILABILITY,
@@ -62,6 +63,7 @@ export const matchesText = (professional: Professional, term: string) => {
   const haystack = [
     professional.name,
     professional.address,
+    ...(professional.moreAddresses ?? []).map((place) => place.address),
     ...areasOf(professional).map(areaLabel),
     ...professional.tags,
     ...professional.services.flatMap((service) => [service.name, catalogLabel(service.name)]),
@@ -104,16 +106,20 @@ export const countFilters = ({
 // What a card of the list shows (the same for the results and for the suggestions)
 export const toCard = (professional: Professional, user: Point | null) => {
   const located = user && hasLocation(professional);
-  const km = located ? distanceKm(user, professional.position) : null;
+  // With more than one address, the card and the pin show the closest one
+  const place = nearestPlace(professional, user);
+  const here = { ...professional, address: place.address };
+  const km = located ? distanceKm(user, place.position) : null;
   return {
     ...professional,
     cardImage: professional.image,
     cardPosition: professional.imagePosition,
     // The photos of the work (the profile photo when there is no gallery), like the cards of the home
     photos: professional.gallery.length ? professional.gallery : [professional.image],
-    address: locationLabel(professional),
+    position: place.position,
+    address: locationLabel(here),
     // Without city and postal code: the cards of the home
-    shortAddress: shortLocationLabel(professional),
+    shortAddress: shortLocationLabel(here),
     distance: km === null ? null : formatDistance(km),
     km,
     // An active Pro subscription (the badge only shows where the subscription exists)
@@ -148,7 +154,11 @@ export const search = (
     .filter((professional) => {
       if (text && !matchesText(professional, text)) return false;
       if (area && !worksIn(professional, area)) return false;
-      if (neighborhood && !inNeighborhood(professional.address, neighborhood)) return false;
+      if (
+        neighborhood &&
+        !placesOf(professional).some((place) => inNeighborhood(place.address, neighborhood))
+      )
+        return false;
       if (home && !goesToClient(professional)) return false;
       if (studio && !hasStudio(professional)) return false;
       if (tags.length && !professional.tags.some((tag) => tags.includes(tag))) return false;
@@ -158,7 +168,8 @@ export const search = (
       if (
         user &&
         maxKm < MAX_KM &&
-        (!hasLocation(professional) || distanceKm(user, professional.position) > maxKm)
+        (!hasLocation(professional) ||
+          distanceKm(user, nearestPlace(professional, user).position) > maxKm)
       )
         return false;
       return true;

@@ -1,3 +1,4 @@
+import { placesOf } from '../../../utils/work-places';
 import { Feather, MaterialIcons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -133,8 +134,8 @@ function Details({ artist }: { artist: Professional }) {
 
   const openChat = () => router.push(`/mensagens/${artist.id}` as never);
 
-  const copyAddress = async () => {
-    await Clipboard.setStringAsync(artist.address);
+  const copyAddress = async (address: string) => {
+    await Clipboard.setStringAsync(address);
     toast.show(t('Endereço copiado'), 2000);
   };
 
@@ -195,18 +196,20 @@ function Details({ artist }: { artist: Professional }) {
 
             {artist.serviceMode === 'home' ? (
               <Text style={styles.muted}>{t('Atendimento a domicílio')}</Text>
-            ) : artist.address ? (
+            ) : null}
+            {placesOf(artist).map((place, index) => (
               <Pressable
+                key={index}
                 accessibilityRole="button"
                 accessibilityLabel={t('Copiar endereço')}
-                onPress={() => void copyAddress()}
+                onPress={() => void copyAddress(place.address)}
               >
                 <Text style={styles.muted}>
-                  {localizeAddress(artist.address)}{' '}
+                  {localizeAddress(place.address)}{' '}
                   <MaterialIcons name="content-copy" size={16} color={theme.primary} />
                 </Text>
               </Pressable>
-            ) : null}
+            ))}
             {artist.serviceMode === 'both' ? (
               <Text style={styles.muted}>{t('Também atende a domicílio')}</Text>
             ) : null}

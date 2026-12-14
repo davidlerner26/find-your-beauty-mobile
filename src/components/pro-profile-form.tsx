@@ -1,3 +1,5 @@
+import { PlaceDraft, toPlaceDrafts, toWorkPlaces } from '../utils/work-places';
+import { MoreAddressesField } from './more-addresses-field';
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import * as Location from 'expo-location';
@@ -83,6 +85,7 @@ type Draft = {
   position: Position;
   // The address only counts once it was found on the map
   addressConfirmed: boolean;
+  moreAddresses: PlaceDraft[];
   areas: ServiceArea[];
   about: string;
   services: ServiceDraft[];
@@ -109,6 +112,7 @@ const draftOf = (profile: Professional): Draft => {
     serviceMode: profile.serviceMode ?? (profile.address ? 'studio' : null),
     position: { ...profile.position },
     addressConfirmed: hasPosition(profile.position),
+    moreAddresses: toPlaceDrafts(profile.moreAddresses),
     // Profiles from before the areas existed work in Rio de Janeiro
     areas: [...areasOf(profile)],
     about: paragraphsToAbout(profile.about),
@@ -221,6 +225,7 @@ function Form({ profile, signup }: { profile: Professional; signup: boolean }) {
     // Home-only professionals have no address on the map
     address: needsAddress ? draft.address.trim() : '',
     position: needsAddress ? draft.position : NO_POSITION,
+    moreAddresses: needsAddress ? toWorkPlaces(draft.moreAddresses) : [],
     about: aboutToParagraphs(draft.about),
     services,
     tags: tagsOf(services),
@@ -684,6 +689,13 @@ function Form({ profile, signup }: { profile: Professional; signup: boolean }) {
                 disabled={draft.address.trim().length < 5}
               />
             ) : null}
+            <MoreAddressesField
+              places={draft.moreAddresses}
+              onChange={(moreAddresses) => set({ moreAddresses })}
+              onChosen={(moreAddresses, address) =>
+                set({ moreAddresses, areas: withAddressArea(draft.areas, address) })
+              }
+            />
           </>
         ) : null}
         <ServiceAreasField areas={draft.areas} onChange={(areas) => set({ areas })} tried={tried} />

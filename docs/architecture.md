@@ -61,6 +61,8 @@ required to publish, with the files `models/service-areas.ts` and `models/cities
 other changes too). The list of cities is loaded on demand (`ServiceAreasField`); confirming an address adds its city and state
 (`utils/address-area.ts`); a profile without `areas` counts as Rio de Janeiro. The search has a city filter.
 
+**More than one address.** The same as the site: the first address stays in `address`/`position` and the others are in `moreAddresses` (`utils/work-places`, `components/more-addresses-field`). The card and the pin use the address closest to the client.
+
 A client sees one city at a time: `ClientCityProvider` (`contexts/client-city.tsx`) gives the key (the city the client chose, else the one of the position by `Location.reverseGeocodeAsync`, else the city with the most professionals) and the `published` list of that city, which the home, the search and the map use. There is no "all cities"; the choice is kept in AsyncStorage.
 
 **Search.** `SearchStore` of the site is `stores/search-reducer.ts` (pure reducer, with a spec) plus `stores/search.tsx`
