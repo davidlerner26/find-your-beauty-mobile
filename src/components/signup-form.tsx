@@ -6,7 +6,7 @@ import { useAuthActions } from '../contexts/auth';
 import { t } from '../i18n';
 import { useTheme } from '../theme/theme';
 import { hasErrors, SignupValues, validateSignup } from '../utils/auth-forms';
-import { formatCpf } from '../utils/cpf';
+import { formatCpf, formatCpfCnpj } from '../utils/cpf';
 import { log } from '../utils/log';
 import { formatPhone } from '../utils/phone';
 import { placesAvailable } from '../services/places';
@@ -66,7 +66,7 @@ function Signup({ pro }: { pro: boolean }) {
 
   const set = (field: keyof SignupValues) => (value: string) =>
     setValues((current) => ({ ...current, [field]: value }));
-  const errors = submitted ? validateSignup(values) : {};
+  const errors = submitted ? validateSignup(values, pro) : {};
 
   // The address has to be one that exists. With the search of Google it was chosen from the suggestions (that gave it
   // a position); without it, it is searched here and the position found is what is saved.
@@ -84,7 +84,7 @@ function Signup({ pro }: { pro: boolean }) {
 
   const submit = async () => {
     setSubmitted(true);
-    const invalid = hasErrors(validateSignup(values));
+    const invalid = hasErrors(validateSignup(values, pro));
     if (!pro && !address.trim()) {
       setAddressError(t('Digite o seu endereço.'));
       return;
@@ -163,9 +163,9 @@ function Signup({ pro }: { pro: boolean }) {
       />
       <AuthField
         icon="badge"
-        placeholder="CPF"
+        placeholder={pro ? t('CPF ou CNPJ') : 'CPF'}
         value={values.cpf}
-        onChangeText={(value) => set('cpf')(formatCpf(value))}
+        onChangeText={(value) => set('cpf')(pro ? formatCpfCnpj(value) : formatCpf(value))}
         error={errors.cpf}
         keyboardType="number-pad"
       />

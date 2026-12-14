@@ -1,7 +1,7 @@
 import { t } from '../i18n';
 import { Availability, DateRange, DEFAULT_AVAILABILITY, ServiceMode } from '../models/professional';
 import { ServiceArea } from '../models/service-areas';
-import { isValidCpf } from './cpf';
+import { isValidCpfCnpj } from './cpf';
 import { INTL_LOCALE } from './locale';
 import { toMinutes } from './slots';
 import { isServiceComplete, ServiceDraft } from './service-draft';
@@ -74,7 +74,7 @@ export type ProfileDraft = {
 export const missingFields = (draft: ProfileDraft) => {
   const missing: string[] = [];
   if (draft.name.trim().length < 3) missing.push('nome');
-  if (!isValidCpf(draft.cpf)) missing.push('CPF');
+  if (!isValidCpfCnpj(draft.cpf)) missing.push(t('CPF ou CNPJ'));
   if (!draft.image.trim()) missing.push('foto');
   if (!draft.hasServiceMode) missing.push(t('onde você atende'));
   else if (draft.needsAddress) {

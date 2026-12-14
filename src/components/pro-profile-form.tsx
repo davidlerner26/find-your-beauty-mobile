@@ -40,7 +40,7 @@ import { removePhoto, uploadPhoto } from '../services/photos';
 import { fixed, radius } from '../theme/colors';
 import { useTheme } from '../theme/theme';
 import { formatAddress } from '../utils/address-format';
-import { formatCpf, isValidCpf } from '../utils/cpf';
+import { formatCpfCnpj, isValidCpfCnpj } from '../utils/cpf';
 import { environment } from '../config/environment';
 import { APP_LANGUAGE } from '../utils/locale';
 import { log } from '../utils/log';
@@ -163,7 +163,7 @@ function Form({ profile, signup }: { profile: Professional; signup: boolean }) {
       .getCpf(uid)
       .then((value) => {
         setSavedCpf(value);
-        setCpf((typed) => typed || formatCpf(value));
+        setCpf((typed) => typed || formatCpfCnpj(value));
       })
       .catch((error) => log.error('Failed to load the CPF', error));
   }, [uid]);
@@ -322,8 +322,8 @@ function Form({ profile, signup }: { profile: Professional; signup: boolean }) {
         ...(signup ? { submitted: true } : {}),
         ...(signup && profile.rejected ? { rejected: false } : {}),
       });
-      // Only a valid CPF is saved, and only when it changed
-      if (isValidCpf(cpf) && cpf !== savedCpf) {
+      // Only a valid CPF or CNPJ is saved, and only when it changed
+      if (isValidCpfCnpj(cpf) && cpf !== savedCpf) {
         await professionalAccounts.saveCpf(uid, cpf);
         setSavedCpf(cpf);
       }
@@ -455,12 +455,12 @@ function Form({ profile, signup }: { profile: Professional; signup: boolean }) {
       <FormSection title={t('Dados')}>
         <FormField label={t('Nome')} value={draft.name} onChangeText={(name) => set({ name })} />
         <FormField
-          label="CPF"
+          label={t('CPF ou CNPJ')}
           value={cpf}
-          onChangeText={(text) => setCpf(formatCpf(text))}
+          onChangeText={(text) => setCpf(formatCpfCnpj(text))}
           keyboardType="number-pad"
           placeholder="000.000.000-00"
-          error={tried && !isValidCpf(cpf) ? t('Digite um CPF válido.') : undefined}
+          error={tried && !isValidCpfCnpj(cpf) ? t('Digite um CPF ou CNPJ válido.') : undefined}
         />
         <FormField
           label={t('Celular')}

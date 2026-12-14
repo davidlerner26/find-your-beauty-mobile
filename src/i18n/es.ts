@@ -679,4 +679,6 @@ export const es: Record<string, string> = {
     'Elige la ciudad de la lista para agregarla. Puedes agregar cuantas quieras.',
   'Profissionais em {{city}}': 'Profesionales en {{city}}',
   trocar: 'cambiar',
+  'CPF ou CNPJ': 'CPF o CNPJ',
+  'Digite um CPF ou CNPJ válido.': 'Escribe un CPF o CNPJ válido.',
 };

@@ -1,5 +1,5 @@
 import { t } from '../i18n';
-import { isValidCpf } from './cpf';
+import { isValidCpf, isValidCpfCnpj } from './cpf';
 import { isValidEmail, isValidPassword, PASSWORD_RULE } from './validators';
 
 // What each form checks, as functions of the values (the screens only show the messages). A field that is fine
@@ -22,7 +22,8 @@ export type SignupValues = {
   password: string;
 };
 
-export const validateSignup = (values: SignupValues): Errors<keyof SignupValues> => ({
+// A professional can give a CNPJ instead of a CPF (`pro`)
+export const validateSignup = (values: SignupValues, pro = false): Errors<keyof SignupValues> => ({
   ...(values.firstName.trim().length >= 3
     ? {}
     : { firstName: t('O nome precisa ter pelo menos 3 caracteres.') }),
@@ -34,7 +35,9 @@ export const validateSignup = (values: SignupValues): Errors<keyof SignupValues>
   ...(values.phone.replace(/\D/g, '').length === 11
     ? {}
     : { phone: t('Digite o celular completo, com DDD e 9 dígitos.') }),
-  ...(isValidCpf(values.cpf) ? {} : { cpf: t('Digite um CPF válido.') }),
+  ...((pro ? isValidCpfCnpj(values.cpf) : isValidCpf(values.cpf))
+    ? {}
+    : { cpf: pro ? t('Digite um CPF ou CNPJ válido.') : t('Digite um CPF válido.') }),
   ...(isValidPassword(values.password) ? {} : { password: PASSWORD_RULE }),
 });
 

@@ -54,7 +54,7 @@ import {
 } from '../../../utils/drafts';
 import { log } from '../../../utils/log';
 import { formatAddress } from '../../../utils/address-format';
-import { formatCpf } from '../../../utils/cpf';
+import { formatCpfCnpj } from '../../../utils/cpf';
 import { formatPhone } from '../../../utils/phone';
 import { PATHS } from '../../../utils/paths';
 
@@ -305,9 +305,9 @@ export default function AdminDraft() {
             )}
           </Text>
           <FormField
-            label="CPF"
+            label={t('CPF ou CNPJ')}
             value={form.cpf}
-            onChangeText={(text) => change('cpf', formatCpf(text))}
+            onChangeText={(text) => change('cpf', formatCpfCnpj(text))}
             error={errors.cpf}
             keyboardType="number-pad"
             placeholder="000.000.000-00"

@@ -9,7 +9,7 @@ import {
   tagsOf,
 } from '../models/professional';
 import { ServiceArea } from '../models/service-areas';
-import { formatCpf, isValidCpf } from './cpf';
+import { formatCpfCnpj, isValidCpfCnpj } from './cpf';
 import {
   aboutToParagraphs,
   missingFields,
@@ -115,7 +115,9 @@ export const validateDraft = (form: DraftForm): DraftErrors => ({
   ...(!form.email.trim() || isValidEmail(form.email.trim())
     ? {}
     : { email: t('Digite um e-mail válido.') }),
-  ...(!form.cpf.trim() || isValidCpf(form.cpf) ? {} : { cpf: t('Digite um CPF válido.') }),
+  ...(!form.cpf.trim() || isValidCpfCnpj(form.cpf)
+    ? {}
+    : { cpf: t('Digite um CPF ou CNPJ válido.') }),
   ...(form.services.every(isServiceComplete)
     ? {}
     : {
@@ -141,7 +143,7 @@ export const draftFields = (form: DraftForm) => {
     name: form.name.trim(),
     claimEmail: form.email.trim().toLowerCase(),
     // Private: the claim moves it to professionals/{uid}/private/identity. Only a valid one is kept.
-    cpf: isValidCpf(form.cpf) ? form.cpf : '',
+    cpf: isValidCpfCnpj(form.cpf) ? form.cpf : '',
     phone: form.phone.trim(),
     lang: form.lang,
     instagram: instagramUsername(form.instagram),
@@ -178,7 +180,7 @@ export const draftToForm = (data: Record<string, unknown>): DraftForm => {
   return {
     name: text('name'),
     email: text('claimEmail'),
-    cpf: formatCpf(text('cpf')),
+    cpf: formatCpfCnpj(text('cpf')),
     phone: text('phone'),
     lang: asLang(data['lang']),
     instagram: text('instagram'),

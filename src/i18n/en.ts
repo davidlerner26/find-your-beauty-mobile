@@ -669,4 +669,6 @@ export const en: Record<string, string> = {
     'Choose the city from the list to add it. You can add as many as you like.',
   'Profissionais em {{city}}': 'Professionals in {{city}}',
   trocar: 'change',
+  'CPF ou CNPJ': 'CPF or CNPJ',
+  'Digite um CPF ou CNPJ válido.': 'Enter a valid CPF or CNPJ.',
 };
