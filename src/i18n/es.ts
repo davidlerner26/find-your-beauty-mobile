@@ -681,4 +681,5 @@ export const es: Record<string, string> = {
   trocar: 'cambiar',
   'CPF ou CNPJ': 'CPF o CNPJ',
   'Digite um CPF ou CNPJ válido.': 'Escribe un CPF o CNPJ válido.',
+  'Entre na sua conta para ver o seu perfil.': 'Inicia sesión para ver tu perfil.',
 };

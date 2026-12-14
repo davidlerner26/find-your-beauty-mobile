@@ -10,6 +10,7 @@ import { Button } from '../../components/button';
 import { Guard } from '../../components/guard';
 import { Screen } from '../../components/screen';
 import { Spinner } from '../../components/spinner';
+import { Visitor } from '../../components/visitor';
 import { AddressField } from '../../components/address-field';
 import { TextField } from '../../components/text-field';
 import { useAuth, useAuthActions } from '../../contexts/auth';
@@ -155,15 +156,10 @@ function Profile() {
   if (!auth.user) {
     return (
       <Screen edges={['top']}>
-        <Text accessibilityRole="header" style={styles.title}>
-          {t('Perfil')}
-        </Text>
-        <View style={[styles.visitor, { backgroundColor: theme.primaryLight }]}>
-          <Text style={styles.visitorText}>{t('Você não está logado.')}</Text>
-          <View style={styles.visitorButton}>
-            <Button label={t('Entrar')} onPress={() => router.push(PATHS.login as never)} />
-          </View>
-        </View>
+        <Visitor
+          title={t('Você não está logado.')}
+          message={t('Entre na sua conta para ver o seu perfil.')}
+        />
         <Legal />
       </Screen>
     );
@@ -343,14 +339,6 @@ function Legal() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   title: { fontSize: 24, fontWeight: '700', color: fixed.ink },
-  visitor: {
-    alignItems: 'center',
-    gap: 16,
-    padding: 24,
-    borderRadius: 16,
-  },
-  visitorText: { fontSize: 16, color: fixed.ink },
-  visitorButton: { width: '100%' },
   heading: { fontSize: 18, fontWeight: '700', color: fixed.ink },
   who: { flexDirection: 'row', alignItems: 'center', gap: 20, padding: 24, borderRadius: 16 },
   avatar: {

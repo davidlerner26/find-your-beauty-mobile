@@ -136,6 +136,7 @@ export function Inbox({ pro = false }: { pro?: boolean }) {
       {!auth.user ? (
         <View style={styles.visitorBox}>
           <Visitor
+            title={t('Você não está logado.')}
             message={
               tab === 'mensagens'
                 ? t('Entre na sua conta para ver suas mensagens.')
