@@ -675,4 +675,27 @@ export const en: Record<string, string> = {
   'Adicionar outro endereço': 'Add another address',
   'Remover endereço': 'Remove address',
   'Compartilhar {{name}}': 'Share {{name}}',
+  'Senha incorreta.': 'Wrong password.',
+  'Por segurança, confirme que é você de novo e tente outra vez.':
+    'For your security, confirm it is you again and try once more.',
+  'Você tem um agendamento com pagamento em aberto. Cancele o agendamento antes de excluir a conta.':
+    'You have a booking with a payment still open. Cancel the booking before deleting the account.',
+  'Contas de administrador não podem ser excluídas por aqui.':
+    'Admin accounts cannot be deleted here.',
+  'Muitas tentativas. Tente de novo mais tarde.': 'Too many attempts. Try again later.',
+  'Sem conexão. Verifique a internet e tente de novo.':
+    'No connection. Check your internet and try again.',
+  'Não foi possível excluir a conta. Tente novamente.':
+    'We could not delete the account. Try again.',
+  'Conta excluída.': 'Account deleted.',
+  'Excluir minha conta': 'Delete my account',
+  'Isso apaga o seu perfil, as fotos, as conversas, os favoritos, a assinatura Pro e o seu login. Os agendamentos e as avaliações continuam, sem o seu nome nem os seus dados pessoais, e os registros de pagamento são guardados como a lei exige. Não dá para desfazer.':
+    'This deletes your profile, photos, conversations, favorites, Pro subscription and login. Bookings and reviews stay, without your name or personal data, and payment records are kept as the law requires. This cannot be undone.',
+  'Os agendamentos que ainda vão acontecer serão cancelados e o outro lado será avisado.':
+    'Bookings that have not happened yet will be cancelled and the other side will be told.',
+  Confirmação: 'Confirmation',
+  'Para confirmar, digite {{word}}.': 'To confirm, type {{word}}.',
+  'Vamos pedir a sua conta do Google para confirmar que é você.':
+    'We will ask for your Google account to confirm it is you.',
+  'Excluir minha conta definitivamente': 'Delete my account for good',
 };

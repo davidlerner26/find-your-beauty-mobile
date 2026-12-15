@@ -685,4 +685,28 @@ export const es: Record<string, string> = {
   'Adicionar outro endereço': 'Añadir otra dirección',
   'Remover endereço': 'Quitar dirección',
   'Compartilhar {{name}}': 'Compartir {{name}}',
+  'Senha incorreta.': 'Contraseña incorrecta.',
+  'Por segurança, confirme que é você de novo e tente outra vez.':
+    'Por seguridad, confirma que eres tú otra vez e inténtalo de nuevo.',
+  'Você tem um agendamento com pagamento em aberto. Cancele o agendamento antes de excluir a conta.':
+    'Tienes una reserva con un pago abierto. Cancela la reserva antes de eliminar la cuenta.',
+  'Contas de administrador não podem ser excluídas por aqui.':
+    'Las cuentas de administrador no se pueden eliminar aquí.',
+  'Muitas tentativas. Tente de novo mais tarde.':
+    'Demasiados intentos. Inténtalo de nuevo más tarde.',
+  'Sem conexão. Verifique a internet e tente de novo.':
+    'Sin conexión. Revisa tu internet e inténtalo de nuevo.',
+  'Não foi possível excluir a conta. Tente novamente.':
+    'No fue posible eliminar la cuenta. Inténtalo de nuevo.',
+  'Conta excluída.': 'Cuenta eliminada.',
+  'Excluir minha conta': 'Eliminar mi cuenta',
+  'Isso apaga o seu perfil, as fotos, as conversas, os favoritos, a assinatura Pro e o seu login. Os agendamentos e as avaliações continuam, sem o seu nome nem os seus dados pessoais, e os registros de pagamento são guardados como a lei exige. Não dá para desfazer.':
+    'Esto elimina tu perfil, las fotos, las conversaciones, los favoritos, la suscripción Pro y tu acceso. Las reservas y las reseñas permanecen, sin tu nombre ni tus datos personales, y los registros de pago se conservan como exige la ley. No se puede deshacer.',
+  'Os agendamentos que ainda vão acontecer serão cancelados e o outro lado será avisado.':
+    'Las reservas que aún no ocurrieron serán canceladas y la otra parte será avisada.',
+  Confirmação: 'Confirmación',
+  'Para confirmar, digite {{word}}.': 'Para confirmar, escribe {{word}}.',
+  'Vamos pedir a sua conta do Google para confirmar que é você.':
+    'Te pediremos tu cuenta de Google para confirmar que eres tú.',
+  'Excluir minha conta definitivamente': 'Eliminar mi cuenta definitivamente',
 };

@@ -29,4 +29,6 @@ export const PATHS = {
   booking: (id: string) => `/profissionais/${id}/agendar`,
   // The cards of the client
   cards: '/cartoes',
+  // Deleting the own account (clients and professionals)
+  deleteAccount: '/excluir-conta',
 } as const;

@@ -318,6 +318,14 @@ function Profile() {
       >
         <Text style={styles.signOutText}>{t('Sair')}</Text>
       </Pressable>
+      <Link
+        href={PATHS.deleteAccount as never}
+        accessibilityRole="link"
+        accessibilityLabel={t('Excluir minha conta')}
+        style={styles.muted}
+      >
+        {t('Excluir minha conta')}
+      </Link>
       <Legal />
     </Screen>
   );

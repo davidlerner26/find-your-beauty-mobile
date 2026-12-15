@@ -3,8 +3,10 @@ import {
   confirmPasswordReset,
   createUserWithEmailAndPassword,
   deleteUser,
+  EmailAuthProvider,
   GoogleAuthProvider,
   onAuthStateChanged,
+  reauthenticateWithCredential,
   signInWithCredential,
   signInWithEmailAndPassword,
   signOut,
@@ -72,6 +74,10 @@ export type AuthActions = {
   finishSignup: () => Promise<void>;
   clearSignupSubmitted: () => void;
   signOut: () => Promise<void>;
+  // Proves again that it is the owner of the account, before something that cannot be undone: with the password, or
+  // (`null`) with the Google account. The token is renewed, so the server sees a recent login. Resolves to false when the
+  // person closed the Google window.
+  reauthenticate: (password: string | null) => Promise<boolean>;
   // An invite to claim a profile an admin made (see services/professional-drafts.ts). The admin sends the link by
   // hand, so these accounts skip the e-mail code of the client sign up.
   signUpWithInvite: (email: string, password: string) => Promise<void>;
@@ -423,6 +429,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       signOut: async () => {
         await signOut(firebaseAuth);
         await googleSignOut();
+      },
+
+      async reauthenticate(password) {
+        const user = firebaseAuth.currentUser;
+        if (!user) throw { code: 'auth/user-not-found' };
+        if (password !== null) {
+          await reauthenticateWithCredential(
+            user,
+            EmailAuthProvider.credential(user.email ?? '', password),
+          );
+        } else {
+          const idToken = await googleIdToken();
+          if (!idToken) return false;
+          await reauthenticateWithCredential(user, GoogleAuthProvider.credential(idToken));
+        }
+        await user.getIdToken(true);
+        return true;
       },
 
       async signUpWithInvite(email, password) {

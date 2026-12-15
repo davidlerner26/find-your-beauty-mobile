@@ -46,6 +46,7 @@ import { formatCpfCnpj, isValidCpfCnpj } from '../utils/cpf';
 import { environment } from '../config/environment';
 import { APP_LANGUAGE } from '../utils/locale';
 import { log } from '../utils/log';
+import { PATHS } from '../utils/paths';
 import { formatPhone } from '../utils/phone';
 import {
   aboutToParagraphs,
@@ -64,6 +65,7 @@ import { AddressField } from './address-field';
 import { ServiceAreasField } from './service-areas-field';
 import { AvailabilityEditor } from './availability-editor';
 import { Button } from './button';
+import { Link } from './link';
 import { FormField, FormSection } from './form-kit';
 import { PhotoPositioner } from './photo-positioner';
 import { Screen } from './screen';
@@ -750,6 +752,16 @@ function Form({ profile, signup }: { profile: Professional; signup: boolean }) {
       >
         <Text style={styles.dangerLabel}>{t('Sair')}</Text>
       </Pressable>
+      {!signup ? (
+        <Link
+          href={PATHS.deleteAccount as never}
+          accessibilityRole="link"
+          accessibilityLabel={t('Excluir minha conta')}
+          style={{ color: theme.muted, textAlign: 'center' }}
+        >
+          {t('Excluir minha conta')}
+        </Link>
+      ) : null}
     </Screen>
   );
 }
