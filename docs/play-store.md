@@ -5,6 +5,8 @@ Pacote Android: `br.com.findyourbeauty.app`. Perfil de build: `production` (`eas
 
 Status: [ ] 1 · [ ] 2 · [ ] 3 · [ ] 4 · [ ] 5 · [ ] 6 · [ ] 7
 
+Pré-requisito do passo 3: [exclusão de conta](exclusao-de-conta.md) (plano escrito, aguardando decisões).
+
 ## 1. Conta e decisões prévias
 
 1. **Conta de desenvolvedor Google Play**: https://play.google.com/console (taxa única de US$ 25). Contas pessoais novas

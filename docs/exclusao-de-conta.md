@@ -1,0 +1,59 @@
+# Exclusão de conta pelo próprio usuário
+
+Exigência da Play Store (e da App Store): quem cria conta no app precisa conseguir **excluir a conta e os dados**, dentro do app e por
+uma **página web** (a URL vai no formulário "Segurança dos dados" da Play Console).
+
+## Situação hoje
+
+- A Cloud Function `deleteAccount` (site, `functions/src/accounts.ts`) já apaga tudo: Firestore (conta, reservas, conversas,
+  avaliações, favoritos, horários ocupados), Storage, cliente do Stripe, assinatura Pro e Authentication.
+- Mas só um **admin** a chama (`requireAdmin`), digitando o e-mail da conta. O app só a usa em `admin/usuarios`.
+- Não há botão no perfil do usuário e a política de privacidade não fala de exclusão.
+
+## O que fazer
+
+### 1. Backend, no repositório do site (este repositório nunca altera o backend)
+
+- Extrair o miolo de `deleteAccount` para uma função `eraseAccount(uid)`, usada pelo admin e pelo usuário.
+- Nova callable `deleteMyAccount`: o `uid` vem de `request.auth.uid` (nunca do corpo), exige que o login seja recente
+  (`auth_time` de poucos minutos, senão responde `unauthenticated` e o app pede a senha de novo) e a confirmação digitada.
+- Mesmas travas de hoje: conta admin não é excluída; reserva com pagamento em aberto (`hasOpenPayment`) bloqueia, com mensagem
+  clara.
+- Testes em `functions/tests/accounts.test.ts`. Publicar as Functions só com aprovação.
+
+### 2. App (este repositório)
+
+- `services/accounts.ts`: `deleteMyAccount(confirm)`.
+- Perfil: link discreto "Excluir minha conta" (acessível, com `accessibilityRole`), abaixo de "Sair".
+- Tela `excluir-conta`: o que será apagado, o aviso de que não dá para desfazer, confirmação digitando o e-mail, e nova
+  autenticação antes (senha, ou Google para quem entrou com Google). Estado em contexto + `useReducer` exportado e testado.
+- Depois de excluir: sair, limpar o que está guardado no aparelho e voltar à tela inicial.
+- Textos em `t()` com `en.ts` e `es.ts`. `PATHS` com a rota nova.
+
+### 3. Site
+
+- Página pública `/excluir-conta`: como excluir pelo app, como excluir pelo site (a mesma ação, logado) e e-mail de contato
+  para quem não consegue entrar.
+- Política de privacidade: parágrafo sobre a exclusão, o que é apagado e se algo é guardado por obrigação legal.
+
+### 4. Play Console
+
+- No formulário "Segurança dos dados", marcar que o usuário pode pedir a exclusão e informar a URL da página do item 3.
+
+## Decisões em aberto (do dono do app)
+
+1. **O que acontece com o outro lado.** Hoje `deleteAccount` apaga as **reservas inteiras**, então um cliente que sai faz o
+   profissional perder aquele histórico, e as avaliações que ele escreveu somem. Manter assim, ou manter as reservas sem os
+   dados pessoais (anonimizadas)?
+2. **Profissional com assinatura Pro ativa**: cancelar a assinatura automaticamente (como hoje) ou exigir que cancele antes?
+3. **Página web**: só instruções e e-mail de contato, ou também a exclusão pelo site, logado? O Google aceita as duas, a
+   segunda é mais robusta.
+4. **Prazo legal de guarda** de algum dado (recibos, por exemplo)? Se houver, entra na política de privacidade.
+
+## Ordem sugerida
+
+1. Decidir os quatro pontos acima.
+2. Backend no repositório do site (com testes).
+3. Tela e serviço no app.
+4. Página e política no site.
+5. Deploy das Functions e do site (cada um com aprovação) e só então enviar o app.
