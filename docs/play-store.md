@@ -35,6 +35,8 @@ o contato do consultor. Pedir o D-U-N-S gratuito, não a opção expressa paga. 
 
 ## 3. Ficha da loja (Play Console → Criar app)
 
+Rascunhos de textos, classificação, permissões e segurança dos dados: [play-store-ficha.md](play-store-ficha.md).
+
 - Nome, descrição curta (80 caracteres) e completa, idioma padrão pt-BR.
 - Ícone 512×512, imagem de destaque 1024×500, no mínimo 2 capturas de tela de celular.
 - **Política de privacidade** (URL pública): o app usa conta, localização e dados de agendamento.
