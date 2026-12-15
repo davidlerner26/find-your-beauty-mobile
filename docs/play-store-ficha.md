@@ -177,5 +177,6 @@ pagamentos da Play: mandar o usuário do app para pagar fora (por assinatura de 
 
 ## Falta
 
-- [ ] Capturas de tela (celular), de preferência com dados de teste.
+- [ ] Mais capturas, **logadas** (agendamento, conversa, agenda do profissional): precisam de uma conta de teste de cliente. As 4 atuais são de visitante, com profissionais fictícios do ambiente de teste. A do perfil mostra o aviso "Entre na sua conta para agendar".
+- [ ] Evitar a tela inicial: ela destaca a conta de teste "David Lerner", com nome e endereço reais.
 - [ ] Decidir "não compartilha dados" no formulário.
