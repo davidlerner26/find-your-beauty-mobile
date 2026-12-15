@@ -57,4 +57,4 @@ uma **página web** (a URL vai no formulário "Segurança dos dados" da Play Con
 2. ~~Backend no repositório do site (com testes).~~ Feito na branch `feature/delete-my-account` do site (commit `0a42de4`), sem deploy. Falta rodar os testes com o emulador (precisa de Java 21) antes do deploy.
 3. ~~Tela e serviço no app.~~ Feito (tela `excluir-conta`, link nos dois perfis). Ainda não foi testada rodando o app contra o backend, que não está publicado.
 4. ~~Página e política no site.~~ Feito na branch `feature/delete-my-account` do site (página `/excluir-conta`, link no rodapé, política atualizada, traduções en/es). Sem deploy.
-5. Deploy das Functions e do site (cada um com aprovação) e só então enviar o app.
+5. Deploy das Functions e do site (cada um com aprovação) e só então enviar o app. **Feito em 15/12/2026**: `deleteMyAccount` e `deleteAccount` no dev e na produção, site em `main` (commit `330c5bc`). **A exclusão ainda não foi testada de ponta a ponta** (sem emulador): testar pelo app, contra o ambiente de teste, antes de depender dela. URL para a Play Console: https://findyourbeauty.com.br/excluir-conta (só pelo endereço, nada no site leva a ela).
