@@ -56,5 +56,5 @@ uma **página web** (a URL vai no formulário "Segurança dos dados" da Play Con
 1. ~~Decidir os quatro pontos acima.~~ Feito.
 2. ~~Backend no repositório do site (com testes).~~ Feito na branch `feature/delete-my-account` do site (commit `0a42de4`), sem deploy. Falta rodar os testes com o emulador (precisa de Java 21) antes do deploy.
 3. ~~Tela e serviço no app.~~ Feito (tela `excluir-conta`, link nos dois perfis). Ainda não foi testada rodando o app contra o backend, que não está publicado.
-4. Página e política no site.
+4. ~~Página e política no site.~~ Feito na branch `feature/delete-my-account` do site (página `/excluir-conta`, link no rodapé, política atualizada, traduções en/es). Sem deploy.
 5. Deploy das Functions e do site (cada um com aprovação) e só então enviar o app.
