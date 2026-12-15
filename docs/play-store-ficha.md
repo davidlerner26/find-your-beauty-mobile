@@ -5,18 +5,18 @@ Antes de colar, confira cada afirmação contra o app: a loja pode reprovar o qu
 
 ## Dados básicos
 
-| Campo               | Valor                                                                                          |
-| ------------------- | ---------------------------------------------------------------------------------------------- |
-| Nome do app (30)    | Find Your Beauty                                                                               |
-| Categoria           | Beleza                                                                                         |
-| E-mail de contato   | contato@findyourbeauty.com.br                                                                  |
-| Site                | https://findyourbeauty.com.br                                                                  |
-| Política de priv.   | https://findyourbeauty.com.br/privacidade                                                      |
-| Exclusão de conta   | https://findyourbeauty.com.br/excluir-conta (e, no app, Perfil → Excluir minha conta)          |
-| Ícone 512×512       | [assets/store/play-icon-512.png](../assets/store/play-icon-512.png) (reduzido do ícone do app) |
-| Imagem de destaque  | 1024×500, [assets/store/play-feature-1024x500.png](../assets/store/play-feature-1024x500.png)  |
-| Capturas de tela    | mínimo 2 (recomendado 4 a 8), de celular, **faltam**                                           |
-| App pago / anúncios | grátis, sem anúncios                                                                           |
+| Campo               | Valor                                                                                                          |
+| ------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Nome do app (30)    | Find Your Beauty                                                                                               |
+| Categoria           | Beleza                                                                                                         |
+| E-mail de contato   | contato@findyourbeauty.com.br                                                                                  |
+| Site                | https://findyourbeauty.com.br                                                                                  |
+| Política de priv.   | https://findyourbeauty.com.br/privacidade                                                                      |
+| Exclusão de conta   | https://findyourbeauty.com.br/excluir-conta (e, no app, Perfil → Excluir minha conta)                          |
+| Ícone 512×512       | [assets/store/play-icon-512.png](../assets/store/play-icon-512.png) (reduzido do ícone do app)                 |
+| Imagem de destaque  | 1024×500, [assets/store/play-feature-1024x500.png](../assets/store/play-feature-1024x500.png)                  |
+| Capturas de tela    | mínimo 2 (recomendado 4 a 8), de celular: [assets/store/screenshots/](../assets/store/screenshots/) (4 feitas) |
+| App pago / anúncios | grátis, sem anúncios                                                                                           |
 
 ## Descrição curta (até 80 caracteres)
 
