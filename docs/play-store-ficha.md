@@ -14,7 +14,7 @@ Antes de colar, confira cada afirmação contra o app: a loja pode reprovar o qu
 | Política de priv.   | https://findyourbeauty.com.br/privacidade                                                      |
 | Exclusão de conta   | https://findyourbeauty.com.br/excluir-conta (e, no app, Perfil → Excluir minha conta)          |
 | Ícone 512×512       | [assets/store/play-icon-512.png](../assets/store/play-icon-512.png) (reduzido do ícone do app) |
-| Imagem de destaque  | 1024×500, **falta criar**                                                                      |
+| Imagem de destaque  | 1024×500, [assets/store/play-feature-1024x500.png](../assets/store/play-feature-1024x500.png)  |
 | Capturas de tela    | mínimo 2 (recomendado 4 a 8), de celular, **faltam**                                           |
 | App pago / anúncios | grátis, sem anúncios                                                                           |
 
@@ -177,6 +177,5 @@ pagamentos da Play: mandar o usuário do app para pagar fora (por assinatura de 
 
 ## Falta
 
-- [ ] Imagem de destaque 1024×500.
 - [ ] Capturas de tela (celular), de preferência com dados de teste.
 - [ ] Decidir "não compartilha dados" no formulário.
