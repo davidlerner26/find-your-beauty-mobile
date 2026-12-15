@@ -19,7 +19,12 @@
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyCP3bmRgevC3whHG5FjMQuCjQXrF81Dxn8"
+        }
+      }
     },
     "web": {
       "favicon": "./assets/images/favicon.png"
