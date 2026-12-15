@@ -10,8 +10,11 @@ Status: [ ] 1 · [ ] 2 · [ ] 3 · [ ] 4 · [ ] 5 · [ ] 6 · [ ] 7
 1. **Conta de desenvolvedor Google Play**: https://play.google.com/console (taxa única de US$ 25). Contas pessoais novas
    precisam de **teste fechado com pelo menos 12 testadores por 14 dias** antes de liberar para produção. Conta de
    organização (exige D-U-N-S) não tem essa regra.
-2. **Confirmar o identificador** `br.com.findyourbeauty.app`. Ele não pode mudar depois do primeiro upload.
+2. **Confirmar o identificador** `br.com.findyourbeauty.app`. Ele não pode mudar depois do primeiro upload. **Confirmado** (domínio do site: findyourbeauty.com.br).
 3. Conta no **Expo/EAS**: `npx eas-cli login`.
+
+Andamento do passo 1: conta de **organização** (tem CNPJ). D-U-N-S pedido pela CIAL (representante do D&B no Brasil), aguardando
+o contato do consultor. Pedir o D-U-N-S gratuito, não a opção expressa paga. Falta: conta do Play Console e conta Expo.
 
 ## 2. Pendências do app
 
