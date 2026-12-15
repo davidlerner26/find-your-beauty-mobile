@@ -40,19 +40,20 @@ uma **página web** (a URL vai no formulário "Segurança dos dados" da Play Con
 
 - No formulário "Segurança dos dados", marcar que o usuário pode pedir a exclusão e informar a URL da página do item 3.
 
-## Decisões em aberto (do dono do app)
+## Decisões (tomadas pelo dono do app)
 
-1. **O que acontece com o outro lado.** Hoje `deleteAccount` apaga as **reservas inteiras**, então um cliente que sai faz o
-   profissional perder aquele histórico, e as avaliações que ele escreveu somem. Manter assim, ou manter as reservas sem os
-   dados pessoais (anonimizadas)?
-2. **Profissional com assinatura Pro ativa**: cancelar a assinatura automaticamente (como hoje) ou exigir que cancele antes?
-3. **Página web**: só instruções e e-mail de contato, ou também a exclusão pelo site, logado? O Google aceita as duas, a
-   segunda é mais robusta.
-4. **Prazo legal de guarda** de algum dado (recibos, por exemplo)? Se houver, entra na política de privacidade.
+1. **Reservas e avaliações ficam, sem os dados pessoais** (anonimizadas): nome, e-mail, telefone, endereço e mensagens saem; o
+   histórico do outro lado permanece. Isso muda a `eraseAccount`: hoje ela apaga as reservas inteiras.
+2. **Assinatura Pro**: cancelada automaticamente na exclusão (como hoje).
+3. **Página web com exclusão no próprio site** (a pessoa entra, confirma e a conta é apagada), além das instruções e do e-mail
+   de contato.
+4. **Haverá pagamentos**: reservas pagas e registros financeiros ficam guardados por obrigação legal (prazo a confirmar com o
+   contador, em geral 5 anos), sem os dados pessoais que não forem obrigatórios. Entra na política de privacidade. Hoje o
+   pagamento está desligado em produção.
 
 ## Ordem sugerida
 
-1. Decidir os quatro pontos acima.
+1. ~~Decidir os quatro pontos acima.~~ Feito.
 2. Backend no repositório do site (com testes).
 3. Tela e serviço no app.
 4. Página e política no site.
