@@ -674,4 +674,5 @@ export const en: Record<string, string> = {
   'Entre na sua conta para ver o seu perfil.': 'Sign in to see your profile.',
   'Adicionar outro endereço': 'Add another address',
   'Remover endereço': 'Remove address',
+  'Compartilhar {{name}}': 'Share {{name}}',
 };

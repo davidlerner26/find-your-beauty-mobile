@@ -1,3 +1,5 @@
+import { professionalLink } from '../../../utils/professional-link';
+import { environment } from '../../../config/environment';
 import { placesOf } from '../../../utils/work-places';
 import { Feather, MaterialIcons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
@@ -8,6 +10,7 @@ import {
   Linking,
   Pressable,
   ScrollView,
+  Share,
   StyleSheet,
   useWindowDimensions,
   View,
@@ -132,6 +135,12 @@ function Details({ artist }: { artist: Professional }) {
   const about = aboutOpen ? artist.about : artist.about.slice(0, 1);
   const gap = (width - 48 - 3 * 8) / 3;
 
+  // The share sheet of the phone: copy the link, send it by WhatsApp, and so on
+  const share = () =>
+    Share.share({
+      message: `${artist.name} - Find Your Beauty\n${professionalLink(environment.siteUrl, artist.id)}`,
+    }).catch((error) => log.warn('Failed to share the link', error));
+
   const openChat = () => router.push(`/mensagens/${artist.id}` as never);
 
   const copyAddress = async (address: string) => {
@@ -182,6 +191,14 @@ function Details({ artist }: { artist: Professional }) {
                 {artist.name}
               </Text>
               <ProBadge pro={artist.pro} />
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t('Compartilhar {{name}}', { name: artist.name })}
+                onPress={() => void share()}
+                style={[styles.chatIcon, { backgroundColor: theme.primaryLight }]}
+              >
+                <MaterialIcons name="ios-share" size={22} color={theme.primary} />
+              </Pressable>
               {auth.role !== 'professional' ? (
                 <Pressable
                   accessibilityRole="button"

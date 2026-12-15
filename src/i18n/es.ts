@@ -684,4 +684,5 @@ export const es: Record<string, string> = {
   'Entre na sua conta para ver o seu perfil.': 'Inicia sesión para ver tu perfil.',
   'Adicionar outro endereço': 'Añadir otra dirección',
   'Remover endereço': 'Quitar dirección',
+  'Compartilhar {{name}}': 'Compartir {{name}}',
 };
