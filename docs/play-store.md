@@ -14,7 +14,7 @@ Status: [ ] 1 · [ ] 2 · [ ] 3 · [ ] 4 · [ ] 5 · [ ] 6 · [ ] 7
 3. Conta no **Expo/EAS**: `npx eas-cli login`.
 
 Andamento do passo 1: conta de **organização** (tem CNPJ). D-U-N-S pedido pela CIAL (representante do D&B no Brasil), aguardando
-o contato do consultor. Pedir o D-U-N-S gratuito, não a opção expressa paga. Falta: conta do Play Console e conta Expo.
+o contato do consultor. Pedir o D-U-N-S gratuito, não a opção expressa paga. Projeto criado no Expo (`@davidlerner/find-your-beauty`, `projectId` no `app.json`). Falta: conta do Play Console.
 
 ## 2. Pendências do app
 

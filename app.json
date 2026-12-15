@@ -56,6 +56,12 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "description": "Encontre e agende profissionais de maquiagem e cabelo no Rio de Janeiro."
+    "description": "Encontre e agende profissionais de maquiagem e cabelo no Rio de Janeiro.",
+    "extra": {
+      "eas": {
+        "projectId": "e470ffbb-3913-4188-b2e5-a80bf6243f8b"
+      }
+    },
+    "owner": "davidlerner"
   }
 }
